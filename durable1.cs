@@ -10,30 +10,30 @@ namespace proj1;
 
 public static class durable1
 {
-    //[Function(nameof(durable1))]
-    //public static async Task<List<string>> RunOrchestrator(
-    //    [OrchestrationTrigger] TaskOrchestrationContext context)
-    //{
-    //    ILogger logger = context.CreateReplaySafeLogger(nameof(durable1));
-    //    logger.LogInformation("Saying hello.");
-    //    var outputs = new List<string>();
+    [Function(nameof(durable1))]
+    public static async Task<List<string>> RunOrchestrator(
+        [OrchestrationTrigger] TaskOrchestrationContext context)
+    {
+        ILogger logger = context.CreateReplaySafeLogger(nameof(durable1));
+        logger.LogInformation("Saying hello.");
+        var outputs = new List<string>();
 
-    //    // Replace name and input with values relevant for your Durable Functions Activity
-    //    outputs.Add(await context.CallActivityAsync<string>(nameof(SayHello), "Tokyo"));
-    //    outputs.Add(await context.CallActivityAsync<string>(nameof(SayHello), "Seattle"));
-    //    outputs.Add(await context.CallActivityAsync<string>(nameof(SayHello), "London"));
+        // Replace name and input with values relevant for your Durable Functions Activity
+        outputs.Add(await context.CallActivityAsync<string>(nameof(SayHello), "Tokyo"));
+        outputs.Add(await context.CallActivityAsync<string>(nameof(SayHello), "Seattle"));
+        outputs.Add(await context.CallActivityAsync<string>(nameof(SayHello), "London"));
 
-    //    // returns ["Hello Tokyo!", "Hello Seattle!", "Hello London!"]
-    //    return outputs;
-    //}
+        // returns ["Hello Tokyo!", "Hello Seattle!", "Hello London!"]
+        return outputs;
+    }
 
-    //[Function(nameof(SayHello))]
-    //public static string SayHello([ActivityTrigger] string name, FunctionContext executionContext)
-    //{
-    //    ILogger logger = executionContext.GetLogger("SayHello");
-    //    logger.LogInformation("Saying hello to {name}.", name);
-    //    return $"Hello {name}!";
-    //}
+    [Function(nameof(SayHello))]
+    public static string SayHello([ActivityTrigger] string name, FunctionContext executionContext)
+    {
+        ILogger logger = executionContext.GetLogger("SayHello");
+        logger.LogInformation("Saying hello to {name}.", name);
+        return $"Hello {name}!";
+    }
 
     [Function("durable1_HttpStart")]
     public static async Task<HttpResponseData> HttpStart(
